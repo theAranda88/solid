@@ -1,7 +1,3 @@
-// ============================================================================
-// PRINCIPIOS SOLID EN JAVA - EJEMPLOS PRÁCTICOS CON ERRORES Y SOLUCIONES
-// ============================================================================
-
 package solid.principles;
 
 // ============================================================================
@@ -9,7 +5,7 @@ package solid.principles;
 // Una clase debe tener una sola razón para cambiar
 // ============================================================================
 
-// ❌ MAL - La clase tiene múltiples responsabilidades
+// MAL - La clase tiene múltiples responsabilidades
 class EmpleadoMal {
     private String nombre;
     private double salario;
@@ -36,7 +32,7 @@ class EmpleadoMal {
     }
 }
 
-// ✅ BIEN - Cada clase tiene una única responsabilidad
+//  BIEN - Cada clase tiene una única responsabilidad
 class Empleado {
     private String nombre;
     private double salario;
@@ -75,7 +71,7 @@ class EmpleadoReporte {
 // Abierto para extensión, cerrado para modificación
 // ============================================================================
 
-// ❌ MAL - Necesitamos modificar la clase cada vez que agregamos un tipo
+//  MAL - Necesitamos modificar la clase cada vez que agregamos un tipo
 class CalculadoraDescuentoMal {
     public double calcularDescuento(String tipoCliente, double monto) {
         // Cada nuevo tipo requiere modificar este método
@@ -90,7 +86,7 @@ class CalculadoraDescuentoMal {
     }
 }
 
-// ✅ BIEN - Podemos extender sin modificar el código existente
+//  BIEN - Podemos extender sin modificar el código existente
 interface EstrategiaDescuento {
     double calcular(double monto);
 }
@@ -137,7 +133,7 @@ class CalculadoraDescuento {
 // Los objetos de una subclase deben poder sustituir a los de su superclase
 // ============================================================================
 
-// ❌ MAL - El Pinguino no puede volar, rompe el contrato de Ave
+//  MAL - El Pinguino no puede volar, rompe el contrato de Ave
 class Ave {
     public void volar() {
         System.out.println("Estoy volando");
@@ -156,7 +152,7 @@ class PinguinoMal extends Ave {
     }
 }
 
-// ✅ BIEN - Separamos las capacidades correctamente
+//  BIEN - Separamos las capacidades correctamente
 abstract class AveBase {
     protected String nombre;
     public abstract void moverse();
@@ -191,7 +187,7 @@ class Pinguino extends AveBase {
 // Los clientes no deben depender de interfaces que no utilizan
 // ============================================================================
 
-// ❌ MAL - Interfaz muy grande que obliga a implementar métodos innecesarios
+//  MAL - Interfaz muy grande que obliga a implementar métodos innecesarios
 interface TrabajadorMal {
     void trabajar();
     void comer();
@@ -209,7 +205,7 @@ class EmpleadoHumano implements TrabajadorMal {
 class RobotTrabajador implements TrabajadorMal {
     public void trabajar() { System.out.println("Robot trabajando"); }
 
-    // ❌ Los robots no comen, duermen ni cobran salario
+    //  Los robots no comen, duermen ni cobran salario
     public void comer() {
         throw new UnsupportedOperationException("Los robots no comen");
     }
@@ -221,7 +217,7 @@ class RobotTrabajador implements TrabajadorMal {
     }
 }
 
-// ✅ BIEN - Interfaces pequeñas y específicas
+//  BIEN - Interfaces pequeñas y específicas
 interface Trabajable {
     void trabajar();
 }
@@ -255,7 +251,7 @@ class RobotTrabajadorBien implements Trabajable {
 // Depender de abstracciones, no de implementaciones concretas
 // ============================================================================
 
-// ❌ MAL - Dependemos de implementaciones concretas
+//  MAL - Dependemos de implementaciones concretas
 class MySQLDatabase {
     public void guardar(String datos) {
         System.out.println("Guardando en MySQL: " + datos);
@@ -272,7 +268,7 @@ class UsuarioServiceMal {
     }
 }
 
-// ✅ BIEN - Dependemos de abstracciones
+//  BIEN - Dependemos de abstracciones
 interface BaseDatos {
     void guardar(String datos);
 }
